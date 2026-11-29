@@ -1,0 +1,38 @@
+name: First-Time Contributor Greetings
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  greet-contributor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Greet first-time issue and PR authors
+        uses: actions/first-interaction@v3
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          issue-message: |
+            👋 Welcome to the project! Thanks for opening your first issue and helping us make this better.
+
+            A maintainer will review this shortly. In the meantime, please make sure your report includes:
+            - Clear steps to reproduce the behavior (if it's a bug)
+            - What you expected to happen vs. what actually happened
+            - Your environment details (OS, browser, or package version)
+
+            Feel free to drop any extra context or screenshots in the thread below!
+          pr-message: |
+            🎉 Huge thanks for opening your first pull request here! We really appreciate you taking the time to contribute.
+
+            Someone from the team will review your changes soon. While you wait, double-check that:
+            - Your PR description clearly explains **what** changed and **why**
+            - Any related issue is linked (e.g., `Closes #123`)
+            - Local tests and linting pass without errors
+
+            If you have questions or want feedback on a specific part of the code, just leave a comment below!
